@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-postfile",
-  "version": "0.0.8",
+  "version": "0.0.9",
   "description": "n8n community node for PostFile. Upload files and get public URLs instantly.",
   "keywords": [
     "n8n-community-node-package",
@@ -34,7 +34,8 @@
     "build": "tsc && mkdir -p dist/nodes/PostFile dist/credentials && cp nodes/PostFile/*.svg dist/nodes/PostFile/ && cp credentials/*.svg dist/credentials/",
     "dev": "tsc --watch",
     "lint": "eslint nodes credentials --ext .ts",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test tests/*.test.cjs"
   },
   "files": [
     "dist",

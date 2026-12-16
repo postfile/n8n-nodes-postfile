@@ -5,8 +5,22 @@ import {
 	INodeTypeDescription,
 	JsonObject,
 	NodeApiError,
-	NodeConnectionTypes,
 } from 'n8n-workflow';
+import * as n8nWorkflow from 'n8n-workflow';
+
+// n8n-workflow 1.x exports the singular name; newer versions use the plural.
+const workflowConnections = n8nWorkflow as unknown as {
+	NodeConnectionTypes?: typeof n8nWorkflow.NodeConnectionTypes;
+	NodeConnectionType?: typeof n8nWorkflow.NodeConnectionTypes;
+};
+const NodeConnectionTypes = (() => {
+	const connectionTypes =
+		workflowConnections.NodeConnectionTypes ?? workflowConnections.NodeConnectionType;
+	if (!connectionTypes) {
+		throw new Error('PostFile requires n8n-workflow connection types');
+	}
+	return connectionTypes;
+})();
 
 const LARGE_UPLOAD_THRESHOLD_BYTES = 100 * 1024 * 1024;
 
